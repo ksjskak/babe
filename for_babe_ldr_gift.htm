@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b9dcff">
+<title>A Little Something for Babe 💙</title>
+<style>
+:root{--sky:#b9dcff;--blue:#75b9f2;--deep:#397eb8;--pale:#eff8ff;--ink:#315675;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(180deg,#dff1ff,#f8fcff 55%,#e8f5ff);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(#fff 1.5px,transparent 1.5px);background-size:28px 28px}
+header{text-align:center;padding:30px 16px 12px}
+.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#639bc8}
+h1{font-size:clamp(32px,8vw,54px);font-weight:normal;margin:9px 0 4px;color:#397eb8}
+.subtitle{font-size:16px;margin:0;color:#6486a2}
+main{width:min(720px,92%);margin:18px auto 60px}
+.panel{background:#ffffffd9;border:1px solid #c9e4fa;border-radius:24px;padding:24px;box-shadow:0 12px 35px #7aaed322;margin:16px 0;backdrop-filter:blur(5px)}
+.hero{text-align:center;padding:30px 22px}
+.envelope-wrap{margin:22px auto 15px;width:180px;height:130px;position:relative;cursor:pointer;filter:drop-shadow(0 10px 12px #75a9d544);transition:transform .2s}
+.envelope-wrap:hover{transform:translateY(-4px)}
+.envelope{position:absolute;inset:25px 0 0;background:#8fc5f5;border-radius:8px;overflow:hidden}
+.envelope:before,.envelope:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.envelope:before{left:0;border-width:75px 90px 0;border-color:#c6e4ff transparent transparent}
+.envelope:after{right:0;border-width:75px 90px 0;border-color:#a8d4fa transparent transparent}
+.flap{position:absolute;top:25px;left:0;width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;border-top:70px solid #d8edff;transform-origin:top;transition:transform .5s;z-index:3}
+.heart{position:absolute;z-index:4;top:63px;left:76px;font-size:28px;transition:opacity .2s}
+.envelope-wrap.open .flap{transform:rotateX(180deg)}
+.envelope-wrap.open .heart{opacity:0}
+button{border:0;border-radius:999px;background:#6eafe8;color:white;padding:12px 20px;font-weight:700;cursor:pointer;font-size:14px;box-shadow:0 5px 14px #6eafe833;transition:.2s}
+button:hover{background:#4e98d8;transform:translateY(-1px)}
+button.secondary{background:#e6f3ff;color:#397eb8;box-shadow:none;border:1px solid #c5e2f8}
+h2{font-size:25px;font-weight:normal;color:#397eb8;margin:0 0 12px}
+p{line-height:1.7}
+.hidden{display:none!important}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+nav button{padding:10px 14px;font-size:13px}
+.note{background:#f3f9ff;border:1px dashed #a9d1f2;border-radius:18px;padding:20px;line-height:1.8}
+.big-heart{font-size:38px}
+.reason{font-size:20px;line-height:1.5;min-height:90px;display:grid;place-items:center;text-align:center;padding:12px;color:#397eb8}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.letter-card{background:#f0f8ff;border:1px solid #c9e4fa;border-radius:16px;padding:16px;text-align:center}
+.letter-card button{margin-top:10px;padding:9px 13px}
+.photo-box{border:2px dashed #b7d9f5;border-radius:18px;padding:22px;text-align:center;background:#f5faff}
+#photoPreview{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#photoPreview img{width:calc(50% - 5px);max-height:230px;object-fit:cover;border-radius:14px}
+footer{text-align:center;color:#7a9ab4;font:12px Arial,sans-serif;padding:12px 20px 35px}
+input[type=file]{max-width:100%;margin-top:12px}
+.small{font:12px Arial,sans-serif;color:#7393ad}
+.sparkle{color:#6eafe8}
+@media(max-width:480px){.panel{padding:19px}.hero{padding:24px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">a little corner of the internet</div>
+  <h1>For Babe <span class="sparkle">♡</span></h1>
+  <p class="subtitle">A little reminder that you're loved, even from far away.</p>
+</header>
+<main>
+  <section class="panel hero" id="welcome">
+    <div class="big-heart">💙</div>
+    <h2>Hi, babe!</h2>
+    <p>I made a tiny place just for you. It may be on a screen, but every little part of it comes with love.</p>
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+      <div class="envelope"></div><div class="flap"></div><div class="heart">♡</div>
+    </div>
+    <button id="openLetter">Open your little letter</button>
+    <p class="small">Psst… tap the envelope, too. ✨</p>
+  </section>
+
+  <section class="panel hidden" id="mainContent">
+    <div class="note">
+      <h2>To my babe,</h2>
+      <p>Even though there's distance between us, I hope you never forget that you mean so much to me. I wish I could give you this in person, but for now, here's a little piece of my heart that you can visit whenever you want.</p>
+      <p>Thank you for being you—for the little conversations, the laughs, and all the moments that make the distance feel a little smaller. I can't wait for the day when we get to make more memories side by side.</p>
+      <p>Until then, here's a reminder: you're appreciated, you're special, and you're loved. 💙</p>
+      <p>Always cheering for you,<br><strong>Your person ♡</strong></p>
+    </div>
+    <nav aria-label="Gift sections">
+      <button data-show="reasons">Reasons 💗</button>
+      <button data-show="letters">Open when… ✉️</button>
+      <button data-show="gallery">Our memories 📷</button>
+      <button data-show="surprise">Surprise 🎁</button>
+    </nav>
+    <section id="reasons" class="subsection">
+      <h2>A little jar of reasons</h2>
+      <p>Tap the button whenever you need a tiny reminder.</p>
+      <div class="note"><div class="reason" id="reasonText">Your smile can make an ordinary day feel special. 💙</div></div>
+      <p style="text-align:center"><button id="nextReason">Give me another reason</button></p>
+    </section>
+    <section id="letters" class="subsection hidden">
+      <h2>Open when…</h2>
+      <p>Choose a little note for the moment you're having.</p>
+      <div class="letter-grid">
+        <div class="letter-card">🥺<p>you miss me</p><button data-letter="miss">Open</button></div>
+        <div class="letter-card">🌧️<p>you feel down</p><button data-letter="sad">Open</button></div>
+        <div class="letter-card">🌟<p>you need a boost</p><button data-letter="boost">Open</button></div>
+        <div class="letter-card">🌙<p>it's bedtime</p><button data-letter="sleep">Open</button></div>
+      </div>
+      <div class="note hidden" id="letterText" style="margin-top:15px"></div>
+    </section>
+    <section id="gallery" class="subsection hidden">
+      <h2>Our little memory corner</h2>
+      <p>Add your favorite pictures together. Photos stay on the device where this page is opened; they are not uploaded anywhere.</p>
+      <div class="photo-box">📸<br><strong>Add your photos here</strong><br><input type="file" id="photoInput" accept="image/*" multiple></div>
+      <div id="photoPreview"></div>
+    </section>
+    <section id="surprise" class="subsection hidden" style="text-align:center">
+      <h2>A tiny surprise</h2>
+      <p>Whenever you tap this, you get a little reminder from me.</p>
+      <div class="big-heart" id="surpriseHeart">🎁</div>
+      <button id="surpriseButton">Tap for a surprise</button>
+      <p id="surpriseText" class="note hidden">If I could send you one thing through this screen, it would be a hug and a reminder that I'm lucky to have you. 💙</p>
+    </section>
+  </section>
+</main>
+<footer>Made with care, just for Babe · 💙</footer>
+<script>
+const envelope=document.getElementById('envelope');
+function openGift(){envelope.classList.add('open');document.getElementById('mainContent').classList.remove('hidden');document.getElementById('openLetter').textContent='Your letter is open 💙';}
+envelope.addEventListener('click',openGift);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}});
+document.getElementById('openLetter').addEventListener('click',openGift);
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.subsection').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(btn.dataset.show).classList.remove('hidden');
+}));
+const reasons=[
+"Your smile can make an ordinary day feel special. 💙",
+"I love how you make even simple conversations memorable.",
+"You deserve kindness, patience, and all the good things.",
+"You make the distance feel a little less far.",
+"I'm proud of you, even for the little things you accomplish.",
+"There's nobody else quite like you.",
+"You give me another reason to look forward to tomorrow.",
+"You are important, appreciated, and never taken for granted."
+];
+let reasonIndex=0;
+document.getElementById('nextReason').addEventListener('click',()=>{
+ reasonIndex=(reasonIndex+1)%reasons.length;
+ document.getElementById('reasonText').textContent=reasons[reasonIndex];
+});
+const letters={
+ miss:"I wish I could be right there beside you. Until that day comes, remember that distance doesn't erase how much you matter to me. Imagine this note as a little reminder that I'm thinking of you. 💙",
+ sad:"You don't have to pretend to be okay all the time. Take things one step at a time, be gentle with yourself, and remember you don't have to figure everything out today. I'm rooting for you.",
+ boost:"Look at you, doing your best and making it through another day. I hope you give yourself credit for how far you've come. I believe in you, babe. ✨",
+ sleep:"Goodnight, babe. I hope you get the rest you deserve and wake up feeling a little lighter. Sending you the biggest virtual goodnight kiss. Sweet dreams. 🌙"
+};
+document.querySelectorAll('[data-letter]').forEach(btn=>btn.addEventListener('click',()=>{
+ const box=document.getElementById('letterText');box.textContent=letters[btn.dataset.letter];box.classList.remove('hidden');
+}));
+document.getElementById('photoInput').addEventListener('change',e=>{
+ const preview=document.getElementById('photoPreview');preview.innerHTML='';
+ [...e.target.files].forEach(file=>{const img=document.createElement('img');img.alt='A memory';img.src=URL.createObjectURL(file);preview.appendChild(img);});
+});
+document.getElementById('surpriseButton').addEventListener('click',()=>{
+ document.getElementById('surpriseText').classList.remove('hidden');
+ document.getElementById('surpriseHeart').textContent='💙✨💙';
+});
+</script>
+</body>
+</html>
